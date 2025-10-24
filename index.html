@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verificação Facial Mbulo Mobile</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#000000"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <h1 class="title">Carregue o seu vídeo de verificação facial</h1>
+      <label class="btn file-btn" for="fileInput">Enviar vídeo</label>
+      <input id="fileInput" type="file" accept="video/*" hidden>
+      <div id="meta" class="meta"></div>
+      <video id="player" controls style="display:none"></video>
+      <div class="controls" id="controls" style="display:none">
+        <button id="playBtn" class="btn">▶️ Reproduzir vídeo</button>
+      </div>
+      <div id="status" class="status"></div>
+      <footer class="footer">Mbulo Mobile</footer>
+    </div>
+  </main>
+<script src="script.js"></script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
